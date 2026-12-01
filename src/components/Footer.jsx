@@ -16,7 +16,7 @@ const columns = [
     links: [
       { label: "Our mission", href: "#top" },
       { label: "Join the waitlist", href: "#waitlist" },
-      { label: "Contact us", href: "mailto:hello@ibise.ng" },
+      { label: "Contact us", href: "mailto:hello@ibise.com.ng" },
     ],
   },
 ];

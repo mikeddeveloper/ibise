@@ -52,7 +52,7 @@ export default function FAQ() {
 
             <SpotlightCard
               as="a"
-              href="mailto:hello@ibise.ng"
+              href="mailto:hello@ibise.com.ng"
               data-cursor="hover"
               glow="47,179,92"
               className="mt-8 flex items-center gap-3 overflow-hidden rounded-2xl border border-ink/10 bg-white p-4 shadow-sm transition-transform duration-300 hover:-translate-y-0.5"
@@ -62,7 +62,7 @@ export default function FAQ() {
               </span>
               <span>
                 <span className="block text-sm font-bold">Still curious?</span>
-                <span className="block text-xs text-ink/50">hello@ibise.ng</span>
+                <span className="block text-xs text-ink/50">hello@ibise.com.ng</span>
               </span>
             </SpotlightCard>
           </div>

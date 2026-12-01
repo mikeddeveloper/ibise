@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ibise.ng/sitemap.xml
+Sitemap: https://ibise.com.ng/sitemap.xml
