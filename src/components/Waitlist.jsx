@@ -1,6 +1,12 @@
+import { useState } from "react";
 import { FiZap, FiAward, FiTarget } from "react-icons/fi";
 import WaitlistForm from "./WaitlistForm";
 import { GradientBlob, GrainOverlay } from "../illustrations/Blobs";
+import { useWaitlistCount } from "../hooks/useWaitlistCount";
+import avatarGrad from "../assets/avatars/avatar-grad.jpg";
+import avatarStudent from "../assets/avatars/avatar-student.jpg";
+import avatarIntern from "../assets/avatars/avatar-intern.jpg";
+import avatarProfessional from "../assets/avatars/avatar-professional.jpg";
 
 const perks = [
   { icon: FiZap, text: "Early access before public launch" },
@@ -8,7 +14,13 @@ const perks = [
   { icon: FiTarget, text: "Priority matching the day we launch near you" },
 ];
 
+const stackAvatars = [avatarStudent, avatarGrad, avatarIntern, avatarProfessional];
+
 export default function Waitlist() {
+  const liveCount = useWaitlistCount();
+  const [bump, setBump] = useState(0);
+  const count = liveCount === null ? null : liveCount + bump;
+
   return (
     <section id="waitlist" className="grain relative overflow-hidden bg-ink py-24 md:py-32">
       <GrainOverlay />
@@ -26,8 +38,35 @@ export default function Waitlist() {
           </p>
 
           <div className="mx-auto mt-9 max-w-lg text-left">
-            <WaitlistForm variant="full" />
+            <WaitlistForm variant="full" onSuccess={() => setBump((b) => b + 1)} />
           </div>
+
+          {count !== null && (
+            <div className="mt-7 flex items-center justify-center gap-3" data-aos="fade-up" data-aos-delay="50">
+              <div className="flex -space-x-2">
+                {stackAvatars.map((avatar, i) => (
+                  <img
+                    key={i}
+                    src={avatar}
+                    alt=""
+                    className="h-7 w-7 rounded-full border-2 border-ink object-cover"
+                    loading="lazy"
+                  />
+                ))}
+                {count > stackAvatars.length && (
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-ink bg-lime text-[10px] font-bold text-ink">
+                    +{count - stackAvatars.length}
+                  </span>
+                )}
+              </div>
+              <p className="text-xs text-cream/50">
+                <span key={count} className="count-bump inline-block font-bold text-cream">
+                  {count}
+                </span>{" "}
+                {count === 1 ? "person has" : "people have"} already joined
+              </p>
+            </div>
+          )}
 
           <div className="mx-auto mt-10 grid max-w-xl grid-cols-1 gap-4 sm:grid-cols-3">
             {perks.map((p) => (

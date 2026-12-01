@@ -4,7 +4,7 @@ import confetti from "canvas-confetti";
 import { useWaitlist } from "../hooks/useWaitlist";
 import Button from "./Button";
 
-export default function WaitlistForm({ variant = "compact", className = "" }) {
+export default function WaitlistForm({ variant = "compact", className = "", onSuccess }) {
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("seeker");
   const { status, error, submit } = useWaitlist();
@@ -17,6 +17,7 @@ export default function WaitlistForm({ variant = "compact", className = "" }) {
 
   useEffect(() => {
     if (status !== "success") return;
+    onSuccess?.();
     const origin = { x: 0.5, y: 0.6 };
     const el = successRef.current;
     if (el) {
