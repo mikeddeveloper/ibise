@@ -109,7 +109,10 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-6 sm:flex-row">
-          <p className="text-xs text-cream/30">© {new Date().getFullYear()} Ibise. Made for young Nigerians, with 🇳🇬 pride.</p>
+          <p className="text-xs text-cream/30">
+            © {new Date().getFullYear()} Ibise, founded by Adegboyega Ayomide Michael. Made for
+            young Nigerians, with 🇳🇬 pride.
+          </p>
           <p className="text-xs text-cream/30">Place of work · ibi iṣẹ́</p>
         </div>
       </div>
