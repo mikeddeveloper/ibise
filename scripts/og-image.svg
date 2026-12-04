@@ -32,7 +32,7 @@
   </g>
 
   <!-- wordmark + tagline -->
-  <text x="430" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="128" font-weight="700" fill="#f3efe4">Ibisee</text>
+  <text x="430" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="128" font-weight="700" fill="#f3efe4">Ibise</text>
   <rect x="432" y="360" width="210" height="5" rx="2.5" fill="#f0a93c"/>
   <text x="430" y="420" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="400" fill="#f3efe4" opacity="0.85">Jobs, NYSC placements &amp; internships</text>
   <text x="430" y="465" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="400" fill="#f3efe4" opacity="0.85">near you — built for Nigeria's graduates.</text>

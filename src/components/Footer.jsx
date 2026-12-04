@@ -22,24 +22,24 @@ export default function Footer() {
       </div>
 
       <div className="footer__ghost" aria-hidden="true">
-        Ibisee
+        Ibise
       </div>
 
       <div className="container footer__grid">
         <div className="footer__brand">
           <a href="#top" className="nav__logo">
             <LogoMark />
-            <span>Ibisee</span>
+            <span>Ibise</span>
           </a>
           <p>ibi iṣẹ́ — a place of work.</p>
           <div className="footer__social">
-            <a href="#" aria-label="Ibisee on X">
+            <a href="#" aria-label="Ibise on X">
               <IconX />
             </a>
-            <a href="#" aria-label="Ibisee on Instagram">
+            <a href="#" aria-label="Ibise on Instagram">
               <IconInstagram />
             </a>
-            <a href="#" aria-label="Ibisee on LinkedIn">
+            <a href="#" aria-label="Ibise on LinkedIn">
               <IconLinkedin />
             </a>
           </div>
@@ -68,7 +68,7 @@ export default function Footer() {
       </div>
 
       <div className="container footer__bottom">
-        <p>&copy; {currentYear} Ibisee. Made for Nigeria&rsquo;s next generation.</p>
+        <p>&copy; {currentYear} Ibise. Made for Nigeria&rsquo;s next generation.</p>
       </div>
     </footer>
   );

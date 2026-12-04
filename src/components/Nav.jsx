@@ -28,7 +28,7 @@ export default function Nav() {
       <div className="container nav__inner">
         <a href="#top" className="nav__logo" onClick={() => setOpen(false)}>
           <LogoMark />
-          <span>Ibisee</span>
+          <span>Ibise</span>
         </a>
 
         <nav className="nav__links" aria-label="Primary">
@@ -44,7 +44,7 @@ export default function Nav() {
             Log in
           </a>
           <a href="#waitlist" className="btn btn--gold btn--small">
-            Join Ibisee
+            Join Ibise
           </a>
         </div>
 
@@ -68,7 +68,7 @@ export default function Nav() {
           Log in
         </a>
         <a href="#waitlist" className="btn btn--gold" onClick={() => setOpen(false)}>
-          Join Ibisee
+          Join Ibise
         </a>
       </div>
     </header>

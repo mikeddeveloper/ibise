@@ -19,7 +19,7 @@ export default function FinalCta() {
           Your next job might be closer than you think.
         </h2>
         <p className="section-lead section-lead--cream">
-          Join the waitlist and we&rsquo;ll email you the day Ibisee opens in
+          Join the waitlist and we&rsquo;ll email you the day Ibise opens in
           your city.
         </p>
 
@@ -38,7 +38,7 @@ export default function FinalCta() {
                     <path d="M4.5 10.5 8 14l7.5-8" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
-                You&rsquo;re on the list — look out for an email from Ibisee.
+                You&rsquo;re on the list — look out for an email from Ibise.
               </motion.div>
             ) : (
               <motion.form

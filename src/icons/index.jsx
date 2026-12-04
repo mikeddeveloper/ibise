@@ -1,4 +1,4 @@
-// Hand-drawn icon set for Ibisee — consistent 1.6 stroke, rounded joins,
+// Hand-drawn icon set for Ibise — consistent 1.6 stroke, rounded joins,
 // deliberately asymmetric marks so nothing reads as a stock icon-font glyph.
 
 const base = {

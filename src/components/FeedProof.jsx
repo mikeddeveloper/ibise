@@ -51,7 +51,7 @@ export default function FeedProof() {
       <div className="container">
         <SectionHeading
           title="What shows up in the feed."
-          lead="Real posts look like this — people on Ibisee talking about what actually moved their search forward."
+          lead="Real posts look like this — people on Ibise talking about what actually moved their search forward."
         />
       </div>
 

@@ -10,7 +10,7 @@ export default function Pillars() {
       <div className="container">
         <SectionHeading
           title="Four things stand between graduation and a first real offer."
-          lead="Ibisee is built around all four, in one place — not four separate apps you have to juggle."
+          lead="Ibise is built around all four, in one place — not four separate apps you have to juggle."
         />
 
         <div className="bento">
@@ -19,7 +19,7 @@ export default function Pillars() {
               <IconPin className="bento__icon" />
               <h3>Jobs near me</h3>
               <p>
-                See roles you can actually get to. Ibisee ranks openings by distance
+                See roles you can actually get to. Ibise ranks openings by distance
                 first, so a job offer doesn&rsquo;t mean a relocation you can&rsquo;t
                 afford or a three-hour commute each way.
               </p>

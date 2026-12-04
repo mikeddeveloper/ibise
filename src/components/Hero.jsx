@@ -119,7 +119,7 @@ export default function Hero() {
             </span>
           </h1>
           <p className="hero__sub">
-            Ibisee matches you with employers near you, gives you a feed to
+            Ibise matches you with employers near you, gives you a feed to
             grow your name in your field, and helps you write a resume that
             actually gets read — built for graduating students, NYSC corps
             members and interns.
@@ -157,7 +157,7 @@ export default function Hero() {
                     transition={{ duration: 0.35, ease: "easeOut" }}
                   >
                     <div className="feed-app__bar">
-                      <span className="feed-app__brand">Ibisee</span>
+                      <span className="feed-app__brand">Ibise</span>
                       <span className="feed-app__bell" aria-hidden="true">
                         <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
                           <path

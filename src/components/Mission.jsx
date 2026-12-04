@@ -52,7 +52,7 @@ export default function Mission() {
           <p className="section-lead section-lead--cream">
             Every year, Nigeria sends another cohort of graduates, NYSC corps
             members and interns out to look for the work that makes their degree
-            worth something. Ibisee is built for exactly that stretch — the
+            worth something. Ibise is built for exactly that stretch — the
             months between &ldquo;I just finished school&rdquo; and &ldquo;I just
             got hired&rdquo;.
           </p>
