@@ -1,45 +1,111 @@
-export default function Mission() {
-  return (
-    <section className="relative overflow-hidden bg-paper py-24 text-ink md:py-32">
-      {/* Decorative oversized quote mark */}
-      <svg
-        className="pointer-events-none absolute -top-6 left-1/2 h-48 w-48 -translate-x-1/2 text-ink/4 sm:h-64 sm:w-64"
-        viewBox="0 0 100 100"
-        fill="currentColor"
-        aria-hidden="true"
-      >
-        <path d="M27 32C14 38 8 48 8 60c0 10 7 18 17 18 9 0 16-7 16-16 0-8-6-14-13-15 1-7 6-12 13-15l-14-0zm46 0c-13 6-19 16-19 28 0 10 7 18 17 18 9 0 16-7 16-16 0-8-6-14-13-15 1-7 6-12 13-15l-14-0z" />
-      </svg>
+import { useLayoutEffect, useRef } from "react";
+import { gsap } from "../lib/smoothScroll";
+import { PEOPLE } from "../lib/people";
+import SectionHeading from "./SectionHeading";
+import WovenTexture from "./WovenTexture";
 
-      <div className="relative mx-auto max-w-3xl px-5 text-center md:px-8">
-        <div
-          className="mx-auto inline-flex flex-col items-center gap-1 rounded-2xl border border-ink/10 bg-white px-6 py-4 shadow-sm"
-          data-aos="zoom-in"
-        >
-          <p className="font-display text-2xl font-bold text-ink">ibi iṣẹ́</p>
-          <p className="text-xs font-medium uppercase tracking-widest text-ink/40">
-            Yoruba for &ldquo;place of work&rdquo;
+const CITIES = [
+  { name: "Lagos", x: 22, y: 74 },
+  { name: "Ibadan", x: 34, y: 64 },
+  { name: "Abuja", x: 52, y: 40 },
+  { name: "Enugu", x: 66, y: 56 },
+  { name: "Kano", x: 50, y: 14 },
+  { name: "Port Harcourt", x: 46, y: 86 },
+];
+
+const PERSONAS = [
+  { photo: PEOPLE.halima.photo, label: "Final-year student" },
+  { photo: PEOPLE.segun.photo, label: "NYSC corps member" },
+  { photo: PEOPLE.bola.photo, label: "Internship seeker" },
+];
+
+export default function Mission() {
+  const mapRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".mission-pin",
+        { scale: 0 },
+        {
+          scale: 1,
+          duration: 0.55,
+          ease: "back.out(2.6)",
+          stagger: 0.1,
+          svgOrigin: (_, target) => `${target.dataset.x} ${target.dataset.y}`,
+          scrollTrigger: {
+            trigger: mapRef.current,
+            start: "top 75%",
+          },
+        }
+      );
+    }, mapRef);
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section className="section section--dark mission" id="mission">
+      <WovenTexture className="adire-bg--mission" id="weave-mission" />
+      <div className="container mission__grid">
+        <div>
+          <SectionHeading title="Built for the gap after graduation." tone="cream" lead="" />
+          <p className="section-lead section-lead--cream">
+            Every year, Nigeria sends another cohort of graduates, NYSC corps
+            members and interns out to look for the work that makes their degree
+            worth something. Ibisee is built for exactly that stretch — the
+            months between &ldquo;I just finished school&rdquo; and &ldquo;I just
+            got hired&rdquo;.
           </p>
+          <p className="section-lead section-lead--cream">
+            Our mission is simple: shorten that stretch, for as many young people
+            as we can reach.
+          </p>
+
+          <div className="persona-row">
+            {PERSONAS.map((p) => (
+              <div className="persona" key={p.label}>
+                <img src={p.photo} alt="" />
+                <span>{p.label}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <p
-          className="mt-10 font-display text-2xl font-bold leading-snug text-ink sm:text-3xl md:text-4xl"
-          data-aos="fade-up"
-          data-aos-delay="100"
-        >
-          Ibise is your place of work: real jobs from{" "}
-          <span className="bg-gradient-to-r from-leaf to-ink bg-clip-text text-transparent">
-            verified employers near you
-          </span>
-          , and{" "}
-          <span className="bg-gradient-to-r from-leaf to-ink bg-clip-text text-transparent">
-            a reply on every application.
-          </span>
-        </p>
-
-        <p className="mx-auto mt-6 max-w-xl text-sm text-ink/50" data-aos="fade-up" data-aos-delay="200">
-          Built with one goal: to help cut youth unemployment, one honest reply at a time.
-        </p>
+        <div className="mission__map" ref={mapRef}>
+          <svg viewBox="0 0 100 100" className="mission__map-svg" aria-hidden="true">
+            <path
+              d="M18 20 L58 10 L82 26 L88 48 L74 62 L70 86 L48 92 L28 80 L14 60 L10 36 Z"
+              fill="var(--surface)"
+              stroke="var(--surface-line)"
+              strokeWidth="0.6"
+            />
+            {CITIES.map((c) => (
+              <g key={c.name} className="mission-pin" data-x={c.x} data-y={c.y}>
+                <g transform={`translate(${c.x} ${c.y}) scale(0.22) translate(-14 -24)`}>
+                  <path
+                    d="M14 4c-4.4 0-8 3.5-8 7.9C6 17.8 14 24 14 24s8-6.2 8-12.1C22 7.5 18.4 4 14 4Z"
+                    fill="var(--gold)"
+                    stroke="var(--bg)"
+                    strokeWidth="1.2"
+                  />
+                  <circle cx="14" cy="11.6" r="3.1" fill="var(--bg)" />
+                </g>
+                <text
+                  x={c.x}
+                  y={c.y + 6.5}
+                  className="mission-pin__label"
+                  textAnchor="middle"
+                >
+                  {c.name}
+                </text>
+              </g>
+            ))}
+          </svg>
+          <p className="mission__map-caption">
+            Wherever you are between Lagos and Kano, there&rsquo;s a reason to
+            open the app.
+          </p>
+        </div>
       </div>
     </section>
   );

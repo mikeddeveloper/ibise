@@ -1,75 +1,39 @@
 import { useEffect } from "react";
-import AOS from "aos";
-import Lenis from "lenis";
-import "aos/dist/aos.css";
+import { initSmoothScroll } from "./lib/smoothScroll";
 
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import PromiseStats from "./components/PromiseStats";
-import TrustStrip from "./components/TrustStrip";
-import Problem from "./components/Problem";
-import Features from "./components/Features";
-import HowItWorks from "./components/HowItWorks";
-import ForEmployers from "./components/ForEmployers";
-import Mission from "./components/Mission";
-import Waitlist from "./components/Waitlist";
-import FAQ from "./components/FAQ";
-import Footer from "./components/Footer";
-import CustomCursor from "./components/CustomCursor";
 import ScrollProgress from "./components/ScrollProgress";
+import BackToTop from "./components/BackToTop";
+import Nav from "./components/Nav";
+import Hero from "./components/Hero";
+import Pillars from "./components/Pillars";
+import Showcase from "./components/Showcase";
+import Employer from "./components/Employer";
+import Mission from "./components/Mission";
+import FeedProof from "./components/FeedProof";
+import FinalCta from "./components/FinalCta";
+import Footer from "./components/Footer";
 
-function App() {
+export default function App() {
   useEffect(() => {
-    AOS.init({
-      duration: 800,
-      easing: "ease-out-cubic",
-      once: true,
-      offset: 40,
-    });
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-
-    const lenis = new Lenis({
-      duration: 1.1,
-      smoothWheel: true,
-    });
-
-    lenis.on("scroll", AOS.refresh);
-
-    let rafId;
-    function raf(time) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-    };
+    const destroy = initSmoothScroll();
+    return destroy;
   }, []);
 
   return (
-    <div className="relative">
+    <>
       <ScrollProgress />
-      <CustomCursor />
-      <Navbar />
+      <Nav />
       <main>
         <Hero />
-        <PromiseStats />
-        <TrustStrip />
-        <Problem />
-        <Features />
-        <HowItWorks />
-        <ForEmployers />
+        <Pillars />
+        <Showcase />
+        <Employer />
         <Mission />
-        <Waitlist />
-        <FAQ />
+        <FeedProof />
+        <FinalCta />
       </main>
       <Footer />
-    </div>
+      <BackToTop />
+    </>
   );
 }
-
-export default App;
