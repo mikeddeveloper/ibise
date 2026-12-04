@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#121a52"/>
+      <stop offset="100%" stop-color="#090d2e"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+
+  <!-- faint dot grid texture -->
+  <g fill="#f3efe4" opacity="0.06">
+    <circle cx="60" cy="60" r="2"/><circle cx="140" cy="60" r="2"/><circle cx="220" cy="60" r="2"/>
+    <circle cx="60" cy="140" r="2"/><circle cx="140" cy="140" r="2"/><circle cx="220" cy="140" r="2"/>
+    <circle cx="60" cy="520" r="2"/><circle cx="140" cy="520" r="2"/><circle cx="220" cy="520" r="2"/>
+    <circle cx="60" cy="580" r="2"/><circle cx="140" cy="580" r="2"/><circle cx="220" cy="580" r="2"/>
+    <circle cx="1060" cy="60" r="2"/><circle cx="1130" cy="60" r="2"/>
+    <circle cx="1060" cy="570" r="2"/><circle cx="1130" cy="570" r="2"/>
+  </g>
+
+  <!-- logo mark: pin with door cutout -->
+  <g transform="translate(95,145) scale(3.4)">
+    <path
+      d="M50 24 C38 24 30 32.5 30 42.5 C30 54 50 78 50 78 C50 78 70 54 70 42.5 C70 32.5 62 24 50 24 Z"
+      fill="#f0a93c"
+    />
+    <path
+      d="M43 56 L43 44 C43 38.5 46.1 34 50 34 C53.9 34 57 38.5 57 44 L57 56 Z"
+      fill="#0e1442"
+    />
+    <circle cx="54.3" cy="50" r="2.2" fill="#f0a93c"/>
+  </g>
+
+  <!-- wordmark + tagline -->
+  <text x="430" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="128" font-weight="700" fill="#f3efe4">Ibisee</text>
+  <rect x="432" y="360" width="210" height="5" rx="2.5" fill="#f0a93c"/>
+  <text x="430" y="420" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="400" fill="#f3efe4" opacity="0.85">Jobs, NYSC placements &amp; internships</text>
+  <text x="430" y="465" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="400" fill="#f3efe4" opacity="0.85">near you — built for Nigeria's graduates.</text>
+
+  <text x="430" y="560" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600" fill="#e2912a">ibise.com.ng</text>
+</svg>
